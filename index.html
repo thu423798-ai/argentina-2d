@@ -535,69 +535,9 @@
                 dayOffset++;
             }
         }
-        function calculate2DFromSetVal(setStr, valStr) {
-            const cleanSet = setStr.replace(/,/g, '').trim();
-            const cleanVal = valStr.replace(/,/g, '').trim();
-            const firstDigit = cleanSet.slice(-1);
-            const valWholePart = cleanVal.split('.')[0];
-            const secondDigit = valWholePart.slice(-1);
-            return firstDigit + secondDigit;
-        }
-
-        function renderCards(statusInfo, liveCardIndex = -1, liveSet = "", liveVal = "", live2D = "--") {
-            const container = document.getElementById("cardsContainer");
-            container.innerHTML = "";
+function runLiveTicker() {
             const today = new Date();
-
-            timeSlots.forEach((slot, index) => {
-                let twoD = "--";
-                let displaySet = "-----.--";
-                let displayVal = "------.--";
-                let isClosedCard = false;
-
-                if (statusInfo.closed) {
-                    twoD = "CLOSED";
-                    isClosedCard = true;
-                } else if (isTimeReached(slot.hour, slot.min)) {
-                    const res = getSlotResult(today, index, true);
-                    twoD = res.twod;
-                    displaySet = res.set;
-                    displayVal = res.value;
-                } else if (index === liveCardIndex) {
-                    twoD = live2D;
-                    displaySet = liveSet;
-                    displayVal = liveVal;
-                }
-
-                const card = document.createElement("div");
-                card.className = "card";
-                card.innerHTML = `
-                    <div class="card-time">${slot.time}</div>
-                    <div class="card-2d ${isClosedCard ? 'closed' : ''}">${twoD}</div>
-                    <div class="card-details">
-                        Set: <strong>${displaySet}</strong><br>
-                        Val: <strong>${displayVal}</strong>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function getNextTargetIndex() {
-            for (let i = 0; i < timeSlots.length; i++) {
-                if (!isTimeReached(timeSlots[i].hour, timeSlots[i].min)) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-
-        let baseSet = 95426.00;
-        let baseVal = 95132.00;
-
-        function runLiveTicker() {
-            const today = new Date();
-            const statusInfo = checkDateClosed(today, true);
+            const statusInfo = checkDateClosed(today);
             const mainStatusEl = document.getElementById("mainStatus");
             const main2DEl = document.getElementById("main2D");
             const mainSetEl = document.getElementById("mainSet");
@@ -606,7 +546,7 @@
             const marketNoteEl = document.getElementById("marketNote");
 
             if (statusInfo.closed) {
-                mainStatusEl.innerText = `MARKET CLOSED (${info.reason})`;
+                mainStatusEl.innerText = `MARKET CLOSED (${statusInfo.reason})`;
                 main2DEl.innerText = "CLOSED";
                 main2DEl.className = "live-number closed-text";
                 mainSetEl.innerText = "-----.--";
@@ -640,7 +580,7 @@
                 renderCards(statusInfo, nextIdx, formattedSet, formattedVal, liveTwoD);
             } else {
                 const lastIdx = timeSlots.length - 1;
-                const lastRes = getSlotResult(today, lastIdx, true);
+                const lastRes = generateAutoResult(today, lastIdx);
                 mainStatusEl.innerText = `RESULT (${timeSlots[lastIdx].time})`;
                 main2DEl.innerText = lastRes.twod;
                 main2DEl.className = "live-number";
@@ -658,8 +598,6 @@
             document.getElementById("currentDateTime").innerText = "Updated: " + now.toLocaleDateString('en-US', options);
         }
 
-        syncFromAdmin();
-        setInterval(syncFromAdmin, 5000);
         setInterval(runLiveTicker, 3500);
         setInterval(updateClock, 1000);
         runLiveTicker();
