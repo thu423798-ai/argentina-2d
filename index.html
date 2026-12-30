@@ -74,9 +74,10 @@
     <div class="market-note" id="marketNote">Data Source: Bolsas y Mercados Argentinos (BYMA - S&P MERVAL)</div>
 
     <script>
-        const wSub = "gold2d-api.thu423798";
-        const wDom = "workers.dev";
-        const DB_URL = "https://" + wSub + "." + wDom + "/argentina2d_v6";
+        const BIN_ID = "6b353e2920bef432c74eddfa";
+        const MASTER_KEY = "$2a$10$RleeFOXQO9v43etzFVyql./JwFWvUbCMKK7x336fHBSEbXKhbRI5a";
+        const API_HOST = "api.jsonbin.io";
+        const BIN_URL = "https://" + API_HOST + "/v3/b/" + BIN_ID + "/latest";
 
         const timeSlots = [
             { time: "09:30 AM", hour: 9, min: 30 },
@@ -88,6 +89,7 @@
         ];
 
         let adminData = null;
+        let savedHistory = {};
 
         const annualFixedHolidays = {
             "01-01": "New Year's Day", "03-24": "Truth & Justice Day", "04-02": "Malvinas Veterans Day",
@@ -102,11 +104,12 @@
 
         async function syncFromAdmin() {
             try {
-                const res = await fetch(DB_URL + "/live.json");
-                const data = await res.json();
-                if (data) {
-                    adminData = data;
-                    if (data.marquee) document.querySelector(".marquee-text").innerText = data.marquee;
+                const res = await fetch(BIN_URL, { headers: { "X-Master-Key": MASTER_KEY } });
+                const json = await res.json();
+                if (json && json.record) {
+                    adminData = json.record;
+                    if (json.record.history) savedHistory = json.record.history;
+                    if (json.record.marquee) document.querySelector(".marquee-text").innerText = json.record.marquee;
                 }
             } catch (e) {}
         }
@@ -127,13 +130,12 @@
         function formatDateStr(d) {
             return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
         }
-
         function checkDateClosed(d, isToday) {
             if (isToday && adminData && adminData.mode === "CLOSED") return { closed: true, reason: adminData.closedReason || "Holiday" };
             if (d.getDay() === 0 || d.getDay() === 6) return { closed: true, reason: "Weekend (စနေ / တနင်္ဂနွေ)" };
             const full = formatDateStr(d);
             const md = full.slice(5);
-                    if (specificYearHolidays[full]) return { closed: true, reason: specificYearHolidays[full] };
+            if (specificYearHolidays[full]) return { closed: true, reason: specificYearHolidays[full] };
             if (annualFixedHolidays[md]) return { closed: true, reason: annualFixedHolidays[md] };
             return { closed: false, reason: "" };
         }
@@ -175,14 +177,8 @@
             return (n.getHours() * 60 + n.getMinutes()) >= (h * 60 + m);
         }
 
-        async function renderHistoryTab() {
+        function renderHistoryTab() {
             const container = document.getElementById("historyContainer");
-            let saved = {};
-            try {
-                const r = await fetch(DB_URL + "/history.json");
-                const j = await r.json();
-                if (j) saved = j;
-            } catch (e) {}
             container.innerHTML = "";
             const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
             const today = new Date();
@@ -195,8 +191,8 @@
                     let slots = "";
                     timeSlots.forEach((s, i) => {
                         let num = "--";
-                        if (saved[ds] && saved[ds].results && saved[ds].results[i] && saved[ds].results[i].twod !== "--") {
-                            num = saved[ds].results[i].twod;
+                        if (savedHistory[ds] && savedHistory[ds].results && savedHistory[ds].results[i] && savedHistory[ds].results[i].twod !== "--") {
+                            num = savedHistory[ds].results[i].twod;
                         } else if (off > 0 || isTimeReached(s.hour, s.min)) {
                             num = getSlotResult(d, i, off === 0).twod;
                         }
@@ -284,3 +280,4 @@
 </body>
 </html>
 
+        
