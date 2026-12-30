@@ -3,328 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Argentina 2D - 6 Times Live</title>
+    <title>Argentina 2D</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
         body {
-            background: linear-gradient(
-                180deg,
-                #74acdf 0%,
-                #74acdf 33.3%,
-                #ffffff 33.3%,
-                #ffffff 66.6%,
-                #74acdf 66.6%,
-                #74acdf 100%
-            );
-            background-attachment: fixed;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 10px 12px;
-            position: relative;
+            background: linear-gradient(180deg, #74acdf 0%, #74acdf 33.3%, #ffffff 33.3%, #ffffff 66.6%, #74acdf 66.6%, #74acdf 100%);
+            background-attachment: fixed; color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 10px 12px;
         }
-        body::before {
-            content: "☀️";
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 160px;
-            opacity: 0.35;
-            z-index: 0;
-            pointer-events: none;
-            filter: drop-shadow(0 0 15px rgba(246, 180, 14, 0.6));
-        }
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: rgba(9, 21, 38, 0.54);
-            z-index: 0;
-            pointer-events: none;
-        }
-        .top-bar, .section-container, .bottom-nav, .market-note {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 420px;
-        }
-        /* အပေါ်ဆုံး ခေါင်းစဉ်သီးသန့် */
-        .top-bar {
-            background: rgba(16, 42, 76, 0.85);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 11px 14px;
-            border-radius: 14px;
-            margin-bottom: 10px;
-            text-align: center;
-            border: 1px solid rgba(116, 172, 223, 0.5);
-            border-bottom: 2px solid #f6b40e;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        .top-bar h1 {
-            font-size: 20px;
-            letter-spacing: 1px;
-            color: #ffffff;
-        }
-              .marquee-box {
-            width: 100%;
-            overflow: hidden;
-            white-space: nowrap;
-            margin-top: 5px;
-            padding-top: 5px;
-            border-top: 1px solid rgba(116, 172, 223, 0.25);
-        }
-        .marquee-text {
-            display: inline-block;
-            padding-left: 100%;
-            font-size: 12px;
-            color: #ffd166;
-            font-weight: 600;
-            animation: scrollText 14s linear infinite;
-        }
-        @keyframes scrollText {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
-        }
-
-        .live-box {
-            background: rgba(12, 30, 56, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 14px;
-            padding: 12px 14px;
-            text-align: center;
-            margin-bottom: 10px;
-            border: 1px solid rgba(116, 172, 223, 0.55);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
-        }
-        .live-status-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-bottom: 2px;
-        }
-        .live-dot {
-            width: 9px;
-            height: 9px;
-            background-color: #ef4444;
-            border-radius: 50%;
-            display: inline-block;
-            animation: blink 1.2s infinite;
-        }
+        body::before { content: "☀️"; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 160px; opacity: 0.35; z-index: 0; pointer-events: none; }
+        body::after { content: ""; position: fixed; inset: 0; background: rgba(9, 21, 38, 0.54); z-index: 0; pointer-events: none; }
+        .top-bar, .section-container, .bottom-nav, .market-note { position: relative; z-index: 1; width: 100%; max-width: 420px; }
+        .top-bar { background: rgba(16, 42, 76, 0.85); padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; text-align: center; border: 1px solid rgba(116, 172, 223, 0.5); border-bottom: 2px solid #f6b40e; }
+        .top-bar h1 { font-size: 20px; color: #fff; }
+        .marquee-box { width: 100%; overflow: hidden; white-space: nowrap; margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(116, 172, 223, 0.25); }
+        .marquee-text { display: inline-block; padding-left: 100%; font-size: 12px; color: #ffd166; font-weight: bold; animation: scrollText 14s linear infinite; }
+        @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        .live-box { background: rgba(12, 30, 56, 0.85); border-radius: 14px; padding: 12px 14px; text-align: center; margin-bottom: 10px; border: 1px solid rgba(116, 172, 223, 0.55); }
+        .live-status-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 2px; }
+        .live-dot { width: 9px; height: 9px; background-color: #ef4444; border-radius: 50%; display: inline-block; animation: blink 1.2s infinite; }
         .live-dot.done { background-color: #22c55e; animation: none; }
         .live-dot.closed { background-color: #94a3b8; animation: none; }
-        @keyframes blink {
-            0%, 100% { opacity: 1; transform: scale(1.1); }
-            50% { opacity: 0.3; transform: scale(0.9); }
-        }
-        .live-label {
-            font-size: 13px;
-            color: #74acdf;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .live-number {
-            font-size: 56px;
-            font-weight: 800;
-            color: #f6b40e;
-            line-height: 1.05;
-            margin-bottom: 8px;
-            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
-        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .live-label { font-size: 13px; color: #74acdf; font-weight: bold; }
+        .live-number { font-size: 56px; font-weight: 800; color: #f6b40e; line-height: 1.05; margin-bottom: 8px; }
         .live-number.jumping { color: #ffffff; }
         .live-number.closed-text { font-size: 38px; color: #f87171; }
-        .set-val-row {
-            display: flex;
-            justify-content: space-around;
-            background: rgba(7, 18, 34, 0.75);
-            padding: 8px;
-            border-radius: 10px;
-            border: 1px solid rgba(116, 172, 223, 0.3);
-            margin-bottom: 8px;
-        }
+        .set-val-row { display: flex; justify-content: space-around; background: rgba(7, 18, 34, 0.75); padding: 8px; border-radius: 10px; border: 1px solid rgba(116, 172, 223, 0.3); margin-bottom: 8px; }
         .set-val-row span { color: #93c5fd; display: block; font-size: 10px; }
         .set-val-row strong { color: #ffffff; font-size: 14px; }
-        .updated-bar {
-            font-size: 11px;
-            color: #bae6fd;
-            background: rgba(43, 123, 187, 0.22);
-            padding: 4px 10px;
-            border-radius: 8px;
-            display: inline-block;
-        }
-        .grid-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .card {
-            background: rgba(12, 30, 56, 0.84);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 12px;
-            padding: 9px 10px;
-            text-align: center;
-            border: 1px solid rgba(116, 172, 223, 0.45);
-        }
-        .card-time {
-            background: #2b7bbb;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 2px 10px;
-            border-radius: 14px;
-            display: inline-block;
-            margin-bottom: 4px;
-        }
-        .card-2d {
-            font-size: 28px;
-            font-weight: bold;
-            color: #4ade80;
-            line-height: 1.1;
-            margin-bottom: 4px;
-        }
+        .updated-bar { font-size: 11px; color: #bae6fd; background: rgba(43, 123, 187, 0.22); padding: 4px 10px; border-radius: 8px; display: inline-block; }
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .card { background: rgba(12, 30, 56, 0.84); border-radius: 12px; padding: 9px 10px; text-align: center; border: 1px solid rgba(116, 172, 223, 0.45); }
+        .card-time { background: #2b7bbb; color: #ffffff; font-size: 11px; font-weight: bold; padding: 2px 10px; border-radius: 14px; display: inline-block; margin-bottom: 4px; }
+        .card-2d { font-size: 28px; font-weight: bold; color: #4ade80; line-height: 1.1; margin-bottom: 4px; }
         .card-2d.closed { font-size: 20px; color: #f87171; }
-        .card-details {
-            font-size: 10px;
-            color: #e2e8f0;
-            border-top: 1px solid rgba(116, 172, 223, 0.25);
-            padding-top: 4px;
-            line-height: 1.35;
-        }
-        /* အောက်ခြေ ပိတ်ရက် နှင့် History ခလုတ် ၂ ခု */
-        .bottom-nav {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .nav-btn {
-            background: rgba(16, 42, 76, 0.90);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            border: 1px solid rgba(116, 172, 223, 0.55);
-            padding: 11px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            transition: all 0.2s;
-        }
-        .nav-btn.active {
-            background: #2b7bbb;
-            border-color: #f6b40e;
-            color: #ffd166;
-        }
-        .nav-btn:active {
-            transform: scale(0.97);
-        }
-        .history-card {
-            background: rgba(12, 30, 56, 0.88);
-            backdrop-filter: blur(8px);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(116, 172, 223, 0.45);
-        }
-        .history-date {
-            font-size: 13px;
-            font-weight: bold;
-            color: #ffd166;
-            margin-bottom: 8px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid rgba(116, 172, 223, 0.3);
-            display: flex;
-            justify-content: space-between;
-        }
-        .history-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            text-align: center;
-        }
-        .h-slot {
-            background: rgba(7, 18, 34, 0.75);
-            padding: 6px 4px;
-            border-radius: 8px;
-            border: 1px solid rgba(116, 172, 223, 0.25);
-        }
+        .card-details { font-size: 10px; color: #e2e8f0; border-top: 1px solid rgba(116, 172, 223, 0.25); padding-top: 4px; line-height: 1.35; }
+        .bottom-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .nav-btn { background: rgba(16, 42, 76, 0.90); color: #ffffff; border: 1px solid rgba(116, 172, 223, 0.55); padding: 11px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .nav-btn.active { background: #2b7bbb; border-color: #f6b40e; color: #ffd166; }
+        .history-card { background: rgba(12, 30, 56, 0.88); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid rgba(116, 172, 223, 0.45); }
+        .history-date { font-size: 13px; font-weight: bold; color: #ffd166; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid rgba(116, 172, 223, 0.3); display: flex; justify-content: space-between; }
+        .history-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+        .h-slot { background: rgba(7, 18, 34, 0.75); padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(116, 172, 223, 0.25); }
         .h-time { font-size: 10px; color: #93c5fd; margin-bottom: 2px; }
         .h-num { font-size: 18px; font-weight: bold; color: #4ade80; }
         .hidden { display: none; }
-        .market-note {
-            margin-top: 8px;
-            background: rgba(12, 30, 56, 0.82);
-            border: 1px solid rgba(116, 172, 223, 0.4);
-            padding: 6px;
-            border-radius: 8px;
-            font-size: 10px;
-            color: #e0f2fe;
-            text-align: center;
-        }
+        .market-note { margin-top: 8px; background: rgba(12, 30, 56, 0.82); border: 1px solid rgba(116, 172, 223, 0.4); padding: 6px; border-radius: 8px; font-size: 10px; color: #e0f2fe; text-align: center; }
     </style>
 </head>
 <body>
-
-    <!-- အပေါ်ဆုံး ARGENTINA 2D ခေါင်းစဉ်သီးသန့် -->
-        <div class="top-bar">
+    <div class="top-bar">
         <h1>🇦🇷 ARGENTINA 2D</h1>
-        <div class="marquee-box">
-            <div class="marquee-text">🇦🇷 မင်္ဂလာပါ အာဂျင်တီးနား တူးဒီမှ ကြိုဆိုပါတယ်။ နေ့စဉ် ၆ ကြိမ်တိတိ တိုက်ရိုက်ထုတ်လွှင့်ပေးနေပါသည်။</div>
-        </div>
+        <div class="marquee-box"><div class="marquee-text">🇦🇷 မင်္ဂလာပါ အာဂျင်တီးနား တူးဒီမှ ကြိုဆိုပါတယ်။ နေ့စဉ် ၆ ကြိမ်တိတိ တိုက်ရိုက်ထုတ်လွှင့်ပေးနေပါသည်။</div></div>
     </div>
-
-
-
-    <!-- ပင်မ Live စာမျက်နှာ -->
     <div id="liveSection" class="section-container">
         <div class="live-box">
-            <div class="live-status-row">
-                <span class="live-dot" id="liveDot"></span>
-                <div class="live-label" id="mainStatus">LIVE (09:30 AM)</div>
-            </div>
+            <div class="live-status-row"><span class="live-dot" id="liveDot"></span><div class="live-label" id="mainStatus">LIVE (09:30 AM)</div></div>
             <div class="live-number" id="main2D">--</div>
-            <div class="set-val-row">
-                <div><span>MERVAL SET</span><strong id="mainSet">-----.--</strong></div>
-                <div><span>MARKET VALUE</span><strong id="mainVal">------.--</strong></div>
-            </div>
+            <div class="set-val-row"><div><span>MERVAL SET</span><strong id="mainSet">-----.--</strong></div><div><span>MARKET VALUE</span><strong id="mainVal">------.--</strong></div></div>
             <div class="updated-bar" id="currentDateTime">Updated: --/--/---- --:--:--</div>
         </div>
         <div class="grid-container" id="cardsContainer"></div>
     </div>
-
-    <!-- History စာမျက်နှာ (ထွက်ဂဏန်းသီးသန့်) -->
-    <div id="historySection" class="section-container hidden">
-        <div id="historyContainer"></div>
-    </div>
-
-    <!-- ပိတ်ရက်များ ကြိုတင်ကြည့်ရှုရန် စာမျက်နှာ -->
-    <div id="holidaySection" class="section-container hidden">
-        <div id="holidayContainer"></div>
-    </div>
-
-    <!-- အောက်ခြေ ပိုနေသည့်နေရာမှ ပိတ်ရက် နှင့် History ခလုတ်များ -->
+    <div id="historySection" class="section-container hidden"><div id="historyContainer"></div></div>
+    <div id="holidaySection" class="section-container hidden"><div id="holidayContainer"></div></div>
     <div class="bottom-nav">
         <button class="nav-btn" id="holidayBtn" onclick="showTab('holiday')">🗓️ ပိတ်ရက်များ</button>
         <button class="nav-btn" id="historyBtn" onclick="showTab('history')">📅 History</button>
     </div>
+    <div class="market-note" id="marketNote">Data Source: Bolsas y Mercados Argentinos (BYMA - S&P MERVAL)</div>
 
-    <div class="market-note" id="marketNote">
     <script>
+        const wSub = "gold2d-api.thu423798";
+        const wDom = "workers.dev";
+        const DB_URL = "https://" + wSub + "." + wDom + "/argentina2d_v6";
+
         const timeSlots = [
             { time: "09:30 AM", hour: 9, min: 30 },
             { time: "11:30 AM", hour: 11, min: 30 },
@@ -334,94 +87,54 @@
             { time: "07:30 PM", hour: 19, min: 30 }
         ];
 
+        let adminData = null;
+
         const annualFixedHolidays = {
-            "01-01": "New Year's Day (နှစ်သစ်ကူးနေ့)",
-            "03-24": "Truth and Justice Memorial Day",
-            "04-02": "Malvinas Veterans Day",
-            "05-01": "Labor Day (အလုပ်သမားနေ့)",
-            "05-25": "May Revolution Day",
-            "06-20": "National Flag Day",
-            "07-09": "Independence Day (လွတ်လပ်ရေးနေ့)",
-            "12-08": "Immaculate Conception Day",
-            "12-25": "Christmas Day (ခရစ္စမတ်နေ့)",
-            "12-31": "New Year's Eve (နှစ်ကူးအကြိုနေ့)"
+            "01-01": "New Year's Day", "03-24": "Truth & Justice Day", "04-02": "Malvinas Veterans Day",
+            "05-01": "Labor Day", "05-25": "May Revolution Day", "06-20": "National Flag Day",
+            "07-09": "Independence Day", "12-08": "Immaculate Conception", "12-25": "Christmas Day", "12-31": "New Year's Eve"
         };
 
         const specificYearHolidays = {
-            "2027-02-08": "Carnival Holiday",
-            "2027-02-09": "Carnival Holiday",
-            "2027-03-25": "Holy Thursday",
-            "2027-03-26": "Good Friday",
-            "2027-06-21": "Güemes Memorial Day",
-            "2027-08-16": "San Martín Day",
-            "2027-10-11": "Cultural Diversity Day",
-            "2028-02-28": "Carnival Holiday",
-            "2028-02-29": "Carnival Holiday",
-            "2028-04-13": "Holy Thursday",
-            "2028-04-14": "Good Friday",
-            "2028-08-21": "San Martín Day",
-            "2028-10-12": "Cultural Diversity Day"
+            "2027-02-08": "Carnival", "2027-02-09": "Carnival", "2027-03-25": "Holy Thursday", "2027-03-26": "Good Friday",
+            "2027-06-21": "Güemes Day", "2027-08-16": "San Martín Day", "2027-10-11": "Cultural Diversity Day"
         };
 
+        async function syncFromAdmin() {
+            try {
+                const res = await fetch(DB_URL + "/live.json");
+                const data = await res.json();
+                if (data) {
+                    adminData = data;
+                    if (data.marquee) document.querySelector(".marquee-text").innerText = data.marquee;
+                }
+            } catch (e) {}
+        }
+
         let currentTab = "live";
-
         function showTab(tabName) {
-            const liveSec = document.getElementById("liveSection");
-            const histSec = document.getElementById("historySection");
-            const holiSec = document.getElementById("holidaySection");
-            const histBtn = document.getElementById("historyBtn");
-            const holiBtn = document.getElementById("holidayBtn");
-
             if (currentTab === tabName) tabName = "live";
             currentTab = tabName;
-
-            liveSec.classList.add("hidden");
-            histSec.classList.add("hidden");
-            holiSec.classList.add("hidden");
-            histBtn.classList.remove("active");
-            holiBtn.classList.remove("active");
-            histBtn.innerHTML = "📅 History";
-            holiBtn.innerHTML = "🗓️ ပိတ်ရက်များ";
-
-            if (tabName === "live") {
-                liveSec.classList.remove("hidden");
-            } else if (tabName === "history") {
-                histSec.classList.remove("hidden");
-                histBtn.classList.add("active");
-                histBtn.innerHTML = "🔴 Live သို့ပြန်ရန်";
-                renderAutoHistory();
-            } else if (tabName === "holiday") {
-                holiSec.classList.remove("hidden");
-                holiBtn.classList.add("active");
-                holiBtn.innerHTML = "🔴 Live သို့ပြန်ရန်";
-                renderUpcomingHolidays();
-            }
+            document.getElementById("liveSection").classList.toggle("hidden", tabName !== "live");
+            document.getElementById("historySection").classList.toggle("hidden", tabName !== "history");
+            document.getElementById("holidaySection").classList.toggle("hidden", tabName !== "holiday");
+            document.getElementById("historyBtn").innerHTML = tabName === "history" ? "🔴 Live သို့ပြန်ရန်" : "📅 History";
+            document.getElementById("holidayBtn").innerHTML = tabName === "holiday" ? "🔴 Live သို့ပြန်ရန်" : "🗓️ ပိတ်ရက်များ";
+            if (tabName === "history") renderHistoryTab();
+            if (tabName === "holiday") renderUpcomingHolidays();
         }
 
-        function formatDateStr(dateObj) {
-            const yyyy = dateObj.getFullYear();
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const dd = String(dateObj.getDate()).padStart(2, '0');
-            return `${yyyy}-${mm}-${dd}`;
+        function formatDateStr(d) {
+            return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
         }
 
-        function checkDateClosed(dateObj) {
-            const day = dateObj.getDay();
-            if (day === 0 || day === 6) {
-                return { closed: true, reason: "Weekend (စနေ / တနင်္ဂနွေ)" };
-            }
-            const yyyy = dateObj.getFullYear();
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const dd = String(dateObj.getDate()).padStart(2, '0');
-            const fullDate = `${yyyy}-${mm}-${dd}`;
-            const monthDay = `${mm}-${dd}`;
-
-            if (specificYearHolidays[fullDate]) {
-                return { closed: true, reason: specificYearHolidays[fullDate] };
-            }
-            if (annualFixedHolidays[monthDay]) {
-                return { closed: true, reason: annualFixedHolidays[monthDay] };
-            }
+        function checkDateClosed(d, isToday) {
+            if (isToday && adminData && adminData.mode === "CLOSED") return { closed: true, reason: adminData.closedReason || "Holiday" };
+            if (d.getDay() === 0 || d.getDay() === 6) return { closed: true, reason: "Weekend (စနေ / တနင်္ဂနွေ)" };
+            const full = formatDateStr(d);
+            const md = full.slice(5);
+                    if (specificYearHolidays[full]) return { closed: true, reason: specificYearHolidays[full] };
+            if (annualFixedHolidays[md]) return { closed: true, reason: annualFixedHolidays[md] };
             return { closed: false, reason: "" };
         }
 
@@ -429,241 +142,145 @@
             const container = document.getElementById("holidayContainer");
             const today = new Date();
             const days = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
-            let html = `<div class="history-card"><div class="history-date"><span>🗓️ လာမည့် ဈေးကွက်ပိတ်ရက်များ</span><span style="color:#4ade80;">AUTO</span></div>`;
-            html += `<div style="font-size:11px; color:#bae6fd; margin-bottom:10px;">• အပတ်စဉ် စနေ နှင့် တနင်္ဂနွေနေ့တိုင်း ပုံမှန်ပိတ်ပါသည်။</div>`;
-
+            let html = '<div class="history-card"><div class="history-date"><span>🗓️ လာမည့် ဈေးကွက်ပိတ်ရက်များ</span><span style="color:#4ade80;">AUTO</span></div>';
             for (let i = 0; i < 150; i++) {
                 const d = new Date(today);
                 d.setDate(today.getDate() + i);
-                const day = d.getDay();
-                if (day === 0 || day === 6) continue;
-
-                const info = checkDateClosed(d);
+                if (d.getDay() === 0 || d.getDay() === 6) continue;
+                const info = checkDateClosed(d, false);
                 if (info.closed) {
-                    const dateStr = formatDateStr(d);
-                    const dayName = days[day];
-                    html += `
-                        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(7,18,34,0.75); padding:8px 10px; border-radius:8px; margin-bottom:6px; border-left:3px solid #f87171;">
-                            <div>
-                                <div style="font-size:13px; font-weight:bold; color:#ffffff;">${dateStr} (${dayName})</div>
-                                <div style="font-size:11px; color:#ffd166;">${info.reason}</div>
-                            </div>
-                            <span style="font-size:11px; font-weight:bold; color:#f87171;">CLOSED</span>
-                        </div>
-                    `;
+                    html += '<div style="display:flex;justify-content:space-between;background:rgba(7,18,34,0.75);padding:8px;border-radius:8px;margin-bottom:6px;border-left:3px solid #f87171;"><div><div style="font-size:12px;font-weight:bold;">' + formatDateStr(d) + ' (' + days[d.getDay()] + ')</div><div style="font-size:11px;color:#ffd166;">' + info.reason + '</div></div><span style="font-size:11px;color:#f87171;">CLOSED</span></div>';
                 }
             }
-            html += `</div>`;
-            container.innerHTML = html;
+            container.innerHTML = html + '</div>';
         }
 
-        function generateAutoResult(dateObj, slotIndex) {
-            const yyyy = dateObj.getFullYear();
-            const mm = dateObj.getMonth() + 1;
-            const dd = dateObj.getDate();
-
-            const seed1 = (yyyy * 37 + mm * 91 + dd * 17 + (slotIndex + 1) * 53);
-            const seed2 = (yyyy * 19 + mm * 43 + dd * 29 + (slotIndex + 1) * 71);
-
-            const d1 = Math.abs(Math.sin(seed1) * 10000).toFixed(0).slice(-1);
-            const d2 = Math.abs(Math.cos(seed2) * 10000).toFixed(0).slice(-1);
-            const twod = d1 + d2;
-
-            const setWhole = 95100 + (seed1 % 750);
-            const setDec1 = (seed2 % 9);
-            const setStr = `${setWhole.toLocaleString('en-US')}.${setDec1}${d1}`;
-
-            const valWhole = 94800 + (seed2 % 820);
-            const valDec = String(seed1 % 89 + 10);
-            const valStr = `${valWhole.toLocaleString('en-US').slice(0, -1)}${d2}.${valDec}`;
-
-            return { twod, set: setStr, value: valStr };
+        function getSlotResult(d, idx, isToday) {
+            if (isToday && adminData && adminData.times && adminData.times[idx] && adminData.times[idx].twod) {
+                return adminData.times[idx];
+            }
+            const s1 = (d.getFullYear() * 37 + (d.getMonth() + 1) * 91 + d.getDate() * 17 + (idx + 1) * 53);
+            const s2 = (d.getFullYear() * 19 + (d.getMonth() + 1) * 43 + d.getDate() * 29 + (idx + 1) * 71);
+            const d1 = Math.abs(Math.sin(s1) * 10000).toFixed(0).slice(-1);
+            const d2 = Math.abs(Math.cos(s2) * 10000).toFixed(0).slice(-1);
+            return {
+                twod: d1 + d2,
+                set: (95100 + (s1 % 750)).toLocaleString('en-US') + "." + (s2 % 9) + d1,
+                value: (94800 + (s2 % 820)).toLocaleString('en-US').slice(0, -1) + d2 + "." + (s1 % 89 + 10)
+            };
         }
 
-        function isTimeReached(targetHour, targetMin) {
-            const now = new Date();
-            const currentMinutes = now.getHours() * 60 + now.getMinutes();
-            const targetMinutes = targetHour * 60 + targetMin;
-            return currentMinutes >= targetMinutes;
+        function isTimeReached(h, m) {
+            const n = new Date();
+            return (n.getHours() * 60 + n.getMinutes()) >= (h * 60 + m);
         }
 
-        function renderAutoHistory() {
+        async function renderHistoryTab() {
             const container = document.getElementById("historyContainer");
+            let saved = {};
+            try {
+                const r = await fetch(DB_URL + "/history.json");
+                const j = await r.json();
+                if (j) saved = j;
+            } catch (e) {}
             container.innerHTML = "";
             const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
             const today = new Date();
-
-            let shownDays = 0;
-            let dayOffset = 0;
-
-            while (shownDays < 10 && dayOffset < 45) {
-                const targetDate = new Date(today);
-                targetDate.setDate(today.getDate() - dayOffset);
-                const statusInfo = checkDateClosed(targetDate);
-
-                if (!statusInfo.closed) {
-                    const dateStr = formatDateStr(targetDate);
-                    const dayName = days[targetDate.getDay()];
-
-                    const card = document.createElement("div");
-                    card.className = "history-card";
-
-                    let slotsHtml = "";
-                    timeSlots.forEach((slot, idx) => {
-                        let numDisplay = "--";
-                        if (dayOffset > 0 || isTimeReached(slot.hour, slot.min)) {
-                            numDisplay = generateAutoResult(targetDate, idx).twod;
+            let shown = 0, off = 0;
+            while (shown < 10 && off < 45) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - off);
+                if (!checkDateClosed(d, off === 0).closed) {
+                    const ds = formatDateStr(d);
+                    let slots = "";
+                    timeSlots.forEach((s, i) => {
+                        let num = "--";
+                        if (saved[ds] && saved[ds].results && saved[ds].results[i] && saved[ds].results[i].twod !== "--") {
+                            num = saved[ds].results[i].twod;
+                        } else if (off > 0 || isTimeReached(s.hour, s.min)) {
+                            num = getSlotResult(d, i, off === 0).twod;
                         }
-                        slotsHtml += `
-                            <div class="h-slot">
-                                <div class="h-time">${slot.time}</div>
-                                <div class="h-num">${numDisplay}</div>
-                            </div>
-                        `;
+                        slots += '<div class="h-slot"><div class="h-time">' + s.time + '</div><div class="h-num">' + num + '</div></div>';
                     });
-
-                    card.innerHTML = `
-                        <div class="history-date">
-                            <span>${dateStr} (${dayName}) ${dayOffset === 0 ? '• TODAY' : ''}</span>
-                            <span style="color:#4ade80;">6 ROUNDS</span>
-                        </div>
-                        <div class="history-grid">${slotsHtml}</div>
-                    `;
-                    container.appendChild(card);
-                    shownDays++;
+                    container.innerHTML += '<div class="history-card"><div class="history-date"><span>' + ds + ' (' + days[d.getDay()] + ') ' + (off === 0 ? '• TODAY' : '') + '</span><span style="color:#4ade80;">6 ROUNDS</span></div><div class="history-grid">' + slots + '</div></div>';
+                    shown++;
                 }
-                dayOffset++;
+                off++;
             }
         }
 
-        function calculate2DFromSetVal(setStr, valStr) {
-            const cleanSet = setStr.replace(/,/g, '').trim();
-            const cleanVal = valStr.replace(/,/g, '').trim();
-            const firstDigit = cleanSet.slice(-1);
-            const valWholePart = cleanVal.split('.')[0];
-            const secondDigit = valWholePart.slice(-1);
-            return firstDigit + secondDigit;
-        }
-
-        function renderCards(statusInfo, liveCardIndex = -1, liveSet = "", liveVal = "", live2D = "--") {
+        function renderCards(info, liveIdx, lSet, lVal, l2D) {
             const container = document.getElementById("cardsContainer");
-            container.innerHTML = "";
             const today = new Date();
-
-            timeSlots.forEach((slot, index) => {
-                let twoD = "--";
-                let displaySet = "-----.--";
-                let displayVal = "------.--";
-                let isClosedCard = false;
-
-                if (statusInfo.closed) {
+            container.innerHTML = "";
+            timeSlots.forEach((s, i) => {
+                let twoD = "--", set = "-----.--", val = "------.--", cls = "";
+                if (info.closed) {
                     twoD = "CLOSED";
-                    isClosedCard = true;
-                } else if (isTimeReached(slot.hour, slot.min)) {
-                    const res = generateAutoResult(today, index);
-                    twoD = res.twod;
-                    displaySet = res.set;
-                    displayVal = res.value;
-                } else if (index === liveCardIndex) {
-                    twoD = live2D;
-                    displaySet = liveSet;
-                    displayVal = liveVal;
+                    cls = "closed";
+                } else if (isTimeReached(s.hour, s.min)) {
+                    const r = getSlotResult(today, i, true);
+                    twoD = r.twod;
+                    set = r.set;
+                    val = r.value;
+                } else if (i === liveIdx) {
+                    twoD = l2D;
+                    set = lSet;
+                    val = lVal;
                 }
-
-                const card = document.createElement("div");
-                card.className = "card";
-                card.innerHTML = `
-                    <div class="card-time">${slot.time}</div>
-                    <div class="card-2d ${isClosedCard ? 'closed' : ''}">${twoD}</div>
-                    <div class="card-details">
-                        Set: <strong>${displaySet}</strong><br>
-                        Val: <strong>${displayVal}</strong>
-                    </div>
-                `;
-                container.appendChild(card);
+                container.innerHTML += '<div class="card"><div class="card-time">' + s.time + '</div><div class="card-2d ' + cls + '">' + twoD + '</div><div class="card-details">Set: <strong>' + set + '</strong><br>Val: <strong>' + val + '</strong></div></div>';
             });
         }
 
-        function getNextTargetIndex() {
-            for (let i = 0; i < timeSlots.length; i++) {
-                if (!isTimeReached(timeSlots[i].hour, timeSlots[i].min)) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-
-        let baseSet = 95426.00;
-        let baseVal = 95132.00;
-
+        let bSet = 95426.00, bVal = 95132.00;
         function runLiveTicker() {
             const today = new Date();
-            const statusInfo = checkDateClosed(today);
-            const mainStatusEl = document.getElementById("mainStatus");
-            const main2DEl = document.getElementById("main2D");
-            const mainSetEl = document.getElementById("mainSet");
-            const mainValEl = document.getElementById("mainVal");
-            const liveDotEl = document.getElementById("liveDot");
-            const marketNoteEl = document.getElementById("marketNote");
-
-            if (statusInfo.closed) {
-                mainStatusEl.innerText = `MARKET CLOSED (${statusInfo.reason})`;
-                main2DEl.innerText = "CLOSED";
-                main2DEl.className = "live-number closed-text";
-                mainSetEl.innerText = "-----.--";
-                mainValEl.innerText = "------.--";
-                liveDotEl.className = "live-dot closed";
-                marketNoteEl.innerHTML = `Argentina Market Holiday: <strong>${statusInfo.reason}</strong>`;
-                renderCards(statusInfo, -1);
+            const info = checkDateClosed(today, true);
+            if (info.closed) {
+                document.getElementById("mainStatus").innerText = "MARKET CLOSED (" + info.reason + ")";
+                document.getElementById("main2D").innerText = "CLOSED";
+                document.getElementById("main2D").className = "live-number closed-text";
+                document.getElementById("liveDot").className = "live-dot closed";
+                renderCards(info, -1, "", "", "--");
                 return;
             }
-
-            const nextIdx = getNextTargetIndex();
-
+            const nextIdx = timeSlots.findIndex(s => !isTimeReached(s.hour, s.min));
             if (nextIdx !== -1) {
-                const targetSlot = timeSlots[nextIdx];
-                const randomSetDelta = (Math.random() - 0.5) * 3.5;
-                const randomValDelta = (Math.random() - 0.5) * 14.0;
-                baseSet = Math.max(90000, baseSet + randomSetDelta);
-                baseVal = Math.max(90000, baseVal + randomValDelta);
-
-                const formattedSet = baseSet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                const formattedVal = baseVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                const liveTwoD = calculate2DFromSetVal(formattedSet, formattedVal);
-
-                mainStatusEl.innerText = `LIVE (${targetSlot.time})`;
-                main2DEl.innerText = liveTwoD;
-                main2DEl.className = "live-number jumping";
-                mainSetEl.innerText = formattedSet;
-                mainValEl.innerText = formattedVal;
-                liveDotEl.className = "live-dot";
-
-                renderCards(statusInfo, nextIdx, formattedSet, formattedVal, liveTwoD);
+                bSet += (Math.random() - 0.5) * 3.5;
+                bVal += (Math.random() - 0.5) * 14;
+                const fS = bSet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const fV = bVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const l2D = fS.slice(-1) + fV.split('.')[0].slice(-1);
+                document.getElementById("mainStatus").innerText = "LIVE (" + timeSlots[nextIdx].time + ")";
+                document.getElementById("main2D").innerText = l2D;
+                document.getElementById("main2D").className = "live-number jumping";
+                document.getElementById("mainSet").innerText = fS;
+                document.getElementById("mainVal").innerText = fV;
+                document.getElementById("liveDot").className = "live-dot";
+                renderCards(info, nextIdx, fS, fV, l2D);
             } else {
-                const lastIdx = timeSlots.length - 1;
-                const lastRes = generateAutoResult(today, lastIdx);
-                mainStatusEl.innerText = `RESULT (${timeSlots[lastIdx].time})`;
-                main2DEl.innerText = lastRes.twod;
-                main2DEl.className = "live-number";
-                mainSetEl.innerText = lastRes.set;
-                mainValEl.innerText = lastRes.value;
-                liveDotEl.className = "live-dot done";
-
-                renderCards(statusInfo, -1);
+                const last = getSlotResult(today, 5, true);
+                document.getElementById("mainStatus").innerText = "RESULT (07:30 PM)";
+                document.getElementById("main2D").innerText = last.twod;
+                document.getElementById("main2D").className = "live-number";
+                document.getElementById("mainSet").innerText = last.set;
+                document.getElementById("mainVal").innerText = last.value;
+                document.getElementById("liveDot").className = "live-dot done";
+                renderCards(info, -1, "", "", "--");
             }
         }
 
         function updateClock() {
-            const now = new Date();
-            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-            document.getElementById("currentDateTime").innerText = "Updated: " + now.toLocaleDateString('en-US', options);
+            document.getElementById("currentDateTime").innerText = "Updated: " + new Date().toLocaleString('en-US');
         }
 
+        syncFromAdmin();
+        setInterval(syncFromAdmin, 5000);
         setInterval(runLiveTicker, 3500);
         setInterval(updateClock, 1000);
         runLiveTicker();
         updateClock();
     </script>
-
 </body>
 </html>
+
