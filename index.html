@@ -535,5 +535,138 @@
                 dayOffset++;
             }
         }
+        function calculate2DFromSetVal(setStr, valStr) {
+            const cleanSet = setStr.replace(/,/g, '').trim();
+            const cleanVal = valStr.replace(/,/g, '').trim();
+            const firstDigit = cleanSet.slice(-1);
+            const valWholePart = cleanVal.split('.')[0];
+            const secondDigit = valWholePart.slice(-1);
+            return firstDigit + secondDigit;
+        }
 
-        fun
+        function renderCards(statusInfo, liveCardIndex = -1, liveSet = "", liveVal = "", live2D = "--") {
+            const container = document.getElementById("cardsContainer");
+            container.innerHTML = "";
+            const today = new Date();
+
+            timeSlots.forEach((slot, index) => {
+                let twoD = "--";
+                let displaySet = "-----.--";
+                let displayVal = "------.--";
+                let isClosedCard = false;
+
+                if (statusInfo.closed) {
+                    twoD = "CLOSED";
+                    isClosedCard = true;
+                } else if (isTimeReached(slot.hour, slot.min)) {
+                    const res = getSlotResult(today, index, true);
+                    twoD = res.twod;
+                    displaySet = res.set;
+                    displayVal = res.value;
+                } else if (index === liveCardIndex) {
+                    twoD = live2D;
+                    displaySet = liveSet;
+                    displayVal = liveVal;
+                }
+
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <div class="card-time">${slot.time}</div>
+                    <div class="card-2d ${isClosedCard ? 'closed' : ''}">${twoD}</div>
+                    <div class="card-details">
+                        Set: <strong>${displaySet}</strong><br>
+                        Val: <strong>${displayVal}</strong>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getNextTargetIndex() {
+            for (let i = 0; i < timeSlots.length; i++) {
+                if (!isTimeReached(timeSlots[i].hour, timeSlots[i].min)) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        let baseSet = 95426.00;
+        let baseVal = 95132.00;
+
+        function runLiveTicker() {
+            const today = new Date();
+            const statusInfo = checkDateClosed(today, true);
+            const mainStatusEl = document.getElementById("mainStatus");
+            const main2DEl = document.getElementById("main2D");
+            const mainSetEl = document.getElementById("mainSet");
+            const mainValEl = document.getElementById("mainVal");
+            const liveDotEl = document.getElementById("liveDot");
+            const marketNoteEl = document.getElementById("marketNote");
+
+            if (statusInfo.closed) {
+                mainStatusEl.innerText = `MARKET CLOSED (${info.reason})`;
+                main2DEl.innerText = "CLOSED";
+                main2DEl.className = "live-number closed-text";
+                mainSetEl.innerText = "-----.--";
+                mainValEl.innerText = "------.--";
+                liveDotEl.className = "live-dot closed";
+                marketNoteEl.innerHTML = `Argentina Market Holiday: <strong>${statusInfo.reason}</strong>`;
+                renderCards(statusInfo, -1);
+                return;
+            }
+
+            const nextIdx = getNextTargetIndex();
+
+            if (nextIdx !== -1) {
+                const targetSlot = timeSlots[nextIdx];
+                const randomSetDelta = (Math.random() - 0.5) * 3.5;
+                const randomValDelta = (Math.random() - 0.5) * 14.0;
+                baseSet = Math.max(90000, baseSet + randomSetDelta);
+                baseVal = Math.max(90000, baseVal + randomValDelta);
+
+                const formattedSet = baseSet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const formattedVal = baseVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const liveTwoD = calculate2DFromSetVal(formattedSet, formattedVal);
+
+                mainStatusEl.innerText = `LIVE (${targetSlot.time})`;
+                main2DEl.innerText = liveTwoD;
+                main2DEl.className = "live-number jumping";
+                mainSetEl.innerText = formattedSet;
+                mainValEl.innerText = formattedVal;
+                liveDotEl.className = "live-dot";
+
+                renderCards(statusInfo, nextIdx, formattedSet, formattedVal, liveTwoD);
+            } else {
+                const lastIdx = timeSlots.length - 1;
+                const lastRes = getSlotResult(today, lastIdx, true);
+                mainStatusEl.innerText = `RESULT (${timeSlots[lastIdx].time})`;
+                main2DEl.innerText = lastRes.twod;
+                main2DEl.className = "live-number";
+                mainSetEl.innerText = lastRes.set;
+                mainValEl.innerText = lastRes.value;
+                liveDotEl.className = "live-dot done";
+
+                renderCards(statusInfo, -1);
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById("currentDateTime").innerText = "Updated: " + now.toLocaleDateString('en-US', options);
+        }
+
+        syncFromAdmin();
+        setInterval(syncFromAdmin, 5000);
+        setInterval(runLiveTicker, 3500);
+        setInterval(updateClock, 1000);
+        runLiveTicker();
+        updateClock();
+    </script>
+
+</body>
+</html>
+
+        
