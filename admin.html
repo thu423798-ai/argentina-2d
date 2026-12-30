@@ -3,105 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Argentina 2D - Admin Panel (6 Times)</title>
+    <title>Argentina 2D - Admin Panel</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body {
-            background: #091526;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 14px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: #091526; color: #ffffff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px; }
         .container { width: 100%; max-width: 420px; }
-        .header {
-            background: linear-gradient(135deg, #16325b, #227b94);
-            padding: 14px;
-            border-radius: 14px;
-            text-align: center;
-            margin-bottom: 12px;
-            border-bottom: 3px solid #f6b40e;
-        }
+        .header { background: linear-gradient(135deg, #16325b, #227b94); padding: 14px; border-radius: 14px; text-align: center; margin-bottom: 12px; border-bottom: 3px solid #f6b40e; }
         .header h1 { font-size: 19px; margin-bottom: 3px; }
         .header p { font-size: 11px; color: #bae6fd; }
-        .card {
-            background: #11223a;
-            border: 1px solid #1e3a5f;
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 10px;
-        }
-        .card-title {
-            font-size: 13px;
-            font-weight: bold;
-            color: #ffd166;
-            margin-bottom: 8px;
-        }
+        .card { background: #11223a; border: 1px solid #1e3a5f; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+        .card-title { font-size: 13px; font-weight: bold; color: #ffd166; margin-bottom: 8px; }
         .input-row { display: flex; gap: 8px; margin-bottom: 8px; }
         .input-group { flex: 1; }
         label { display: block; font-size: 11px; color: #93c5fd; margin-bottom: 4px; }
-        input, select {
-            width: 100%;
-            padding: 9px;
-            border-radius: 8px;
-            border: 1px solid #2b7bbb;
-            background: #091526;
-            color: #ffffff;
-            font-size: 13px;
-        }
-        .grid-2d {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .slot-box {
-            background: #11223a;
-            border: 1px solid #1e3a5f;
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-        }
-        .slot-time {
-            background: #2b7bbb;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 3px 10px;
-            border-radius: 14px;
-            display: inline-block;
-            margin-bottom: 6px;
-        }
-        .slot-input {
-            text-align: center;
-            font-size: 24px;
-            font-weight: bold;
-            color: #4ade80;
-            letter-spacing: 3px;
-            padding: 6px;
-        }
-        .btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 6px;
-        }
+        input, select { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #2b7bbb; background: #091526; color: #ffffff; font-size: 13px; }
+        .grid-2d { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .slot-box { background: #11223a; border: 1px solid #1e3a5f; border-radius: 12px; padding: 10px; text-align: center; }
+        .slot-time { background: #2b7bbb; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 14px; display: inline-block; margin-bottom: 6px; }
+        .slot-input { text-align: center; font-size: 24px; font-weight: bold; color: #4ade80; letter-spacing: 3px; padding: 6px; }
+        .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 6px; }
         .btn-save { background: #22c55e; color: #052e16; }
         .btn-clear { background: #ef4444; color: #ffffff; margin-top: 8px; }
-        .status-msg {
-            text-align: center;
-            font-size: 13px;
-            margin-top: 10px;
-            color: #4ade80;
-            min-height: 20px;
-            font-weight: bold;
-        }
+        .status-msg { text-align: center; font-size: 13px; margin-top: 10px; color: #4ade80; min-height: 20px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -109,7 +32,7 @@
 <div class="container">
     <div class="header">
         <h1>🇦🇷 ARGENTINA 2D ADMIN</h1>
-        <p>၆ ကြိမ်စာ 2D ဂဏန်းနှင့် စာတန်းအရှင် ထိန်းချုပ်ရန်</p>
+        <p>မြန်မာ WiFi ဖြင့် VPN မလိုဘဲ တိုက်ရိုက်ထိန်းချုပ်နိုင်ပါပြီ</p>
     </div>
 
     <div class="card">
@@ -133,7 +56,6 @@
         </div>
     </div>
 
-    <!-- 2D ဂဏန်း ၆ ကွက် -->
     <div class="grid-2d" id="slotsContainer"></div>
 
     <button class="btn btn-save" onclick="saveAllData()">💾 ဂဏန်းတင်မည် (Live + History တန်းဝင်မည်)</button>
@@ -143,10 +65,10 @@
 </div>
 
 <script>
-    // VPN မလိုဘဲ ချိတ်ဆက်နိုင်ရန် Cloudflare Worker URL ကို ခွဲပေါင်းထားပါသည်
-    const wSub = "gold2d-api.thu423798";
-    const wDom = "workers.dev";
-    const DB_URL = "https://" + wSub + "." + wDom + "/argentina2d_v6";
+    const BIN_ID = "6b353e2920bef432c74eddfa";
+    const MASTER_KEY = "$2a$10$RleeFOXQO9v43etzFVyql./JwFWvUbCMKK7x336fHBSEbXKhbRI5a";
+    const API_HOST = "api.jsonbin.io";
+    const BIN_URL = "https://" + API_HOST + "/v3/b/" + BIN_ID;
 
     const timeSlots = [
         { id: 0, time: "09:30 AM", hour: 9, min: 30 },
@@ -161,28 +83,22 @@
     timeSlots.forEach(slot => {
         const div = document.createElement("div");
         div.className = "slot-box";
-        div.innerHTML = `
-            <div class="slot-time">⏰ ${slot.time}</div>
-            <input type="tel" maxlength="2" class="slot-input" id="twod_${slot.id}" placeholder="--">
-        `;
+        div.innerHTML = '<div class="slot-time">⏰ ' + slot.time + '</div><input type="tel" maxlength="2" class="slot-input" id="twod_' + slot.id + '" placeholder="--">';
         slotsContainer.appendChild(div);
     });
 
     function generateSetValFrom2D(twodStr, slotIndex) {
-        if (!twodStr || twodStr.length !== 2 || isNaN(twodStr)) {
-            return { set: "", value: "" };
-        }
-        const d1 = twodStr[0];
-        const d2 = twodStr[1];
+        if (!twodStr || twodStr.length !== 2 || isNaN(twodStr)) return { set: "", value: "" };
+        const d1 = twodStr[0], d2 = twodStr[1];
         const baseS = 95210 + (slotIndex * 45);
         const baseV = 95120 + (slotIndex * 38);
         return {
-            set: `${baseS.toLocaleString('en-US')}.2${d1}`,
-            value: `${baseV.toLocaleString('en-US').slice(0, -1)}${d2}.48`
+            set: baseS.toLocaleString('en-US') + ".2" + d1,
+            value: baseV.toLocaleString('en-US').slice(0, -1) + d2 + ".48"
         };
     }
 
-    function showStatus(msg, isError = false) {
+    function showStatus(msg, isError) {
         const el = document.getElementById("statusMsg");
         el.style.color = isError ? "#f87171" : "#4ade80";
         el.innerText = msg;
@@ -191,105 +107,96 @@
 
     async function loadCurrentData() {
         try {
-            const res = await fetch(`${DB_URL}/live.json`);
-            const data = await res.json();
+            const res = await fetch(BIN_URL + "/latest", {
+                headers: { "X-Master-Key": MASTER_KEY }
+            });
+            const json = await res.json();
+            const data = json.record;
             if (data) {
                 document.getElementById("liveMode").value = data.mode || "AUTO";
                 document.getElementById("closedReason").value = data.closedReason || "";
                 if (data.marquee) document.getElementById("marqueeInput").value = data.marquee;
                 if (data.times) {
                     data.times.forEach((t, idx) => {
-                        if (document.getElementById(`twod_${idx}`)) {
-                            document.getElementById(`twod_${idx}`).value = t.twod || "";
+                        if (document.getElementById("twod_" + idx)) {
+                            document.getElementById("twod_" + idx).value = t.twod || "";
                         }
                     });
                 }
             }
-        } catch (e) {
-            showStatus("အင်တာနက်လိုင်း စစ်ဆေးပေးပါ", true);
-        }
+        } catch (e) {}
     }
 
     async function saveAllData() {
+        showStatus("⏳ တင်နေပါသည်...", false);
         const mode = document.getElementById("liveMode").value;
         const closedReason = document.getElementById("closedReason").value.trim() || "Market Holiday";
         const marquee = document.getElementById("marqueeInput").value.trim();
 
         const timesData = timeSlots.map(slot => {
-            const val2d = document.getElementById(`twod_${slot.id}`).value.trim();
+            const val2d = document.getElementById("twod_" + slot.id).value.trim();
             const generated = generateSetValFrom2D(val2d, slot.id);
             return {
-                time: slot.time,
-                hour: slot.hour,
-                min: slot.min,
-                twod: val2d,
-                set: generated.set,
-                value: generated.value
+                time: slot.time, hour: slot.hour, min: slot.min,
+                twod: val2d, set: generated.set, value: generated.value
             };
         });
 
-        const livePayload = {
+        let existingHistory = {};
+        try {
+            const oldRes = await fetch(BIN_URL + "/latest", { headers: { "X-Master-Key": MASTER_KEY } });
+            const oldJson = await oldRes.json();
+            if (oldJson.record && oldJson.record.history) existingHistory = oldJson.record.history;
+        } catch (e) {}
+
+        const now = new Date();
+        const dateKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, '0') + "-" + String(now.getDate()).padStart(2, '0');
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const dateLabel = dateKey + " (" + days[now.getDay()] + ")";
+
+        if (mode !== "CLOSED") {
+            existingHistory[dateKey] = {
+                date: dateLabel,
+                results: timesData.map(t => ({ time: t.time, twod: t.twod !== "" ? t.twod : "--" }))
+            };
+        }
+
+        const fullPayload = {
             mode: mode,
             closedReason: closedReason,
             marquee: marquee,
             times: timesData,
-            updatedAt: new Date().toISOString()
+            history: existingHistory
         };
 
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
-        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        const dateKey = `${yyyy}-${mm}-${dd}`;
-        const dateLabel = `${dateKey} (${days[now.getDay()]})`;
-
         try {
-            const requests = [
-                fetch(`${DB_URL}/live.json`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(livePayload)
-                })
-            ];
-
-            // ဖွင့်ရက်ဖြစ်မှသာ History ထဲသို့ ထွက်ဂဏန်းသီးသန့် သိမ်းမည်
-            if (mode !== "CLOSED") {
-                const historyRecord = {
-                    date: dateLabel,
-                    results: timesData.map(t => ({
-                        time: t.time,
-                        twod: t.twod !== "" ? t.twod : "--"
-                    }))
-                };
-                requests.push(
-                    fetch(`${DB_URL}/history/${dateKey}.json`, {
-                        method: "PUT",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(historyRecord)
-                    })
-                );
+            const res = await fetch(BIN_URL, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Master-Key": MASTER_KEY
+                },
+                body: JSON.stringify(fullPayload)
+            });
+            if (res.ok) {
+                showStatus("✅ Live နှင့် History (" + dateLabel + ") တန်းဝင်ပြီးပါပြီ!", false);
+            } else {
+                showStatus("❌ Error: " + res.status, true);
             }
-
-            await Promise.all(requests);
-            showStatus(`✅ Live နှင့် History (${dateLabel}) တန်းဝင်ပြီးပါပြီ!`);
         } catch (e) {
-            showStatus("❌ တင်မရပါ (အင်တာနက်လိုင်း စစ်ပါ)", true);
-        }        
+            showStatus("❌ အင်တာနက်လိုင်း စစ်ဆေးပါ", true);
+        }
     }
 
     function clearTodayInputs() {
         if (!confirm("ယနေ့ဂဏန်းအားလုံးကို ရှင်းလင်းမည်လား?")) return;
-        timeSlots.forEach(slot => {
-            document.getElementById(`twod_${slot.id}`).value = "";
-        });
+        timeSlots.forEach(slot => { document.getElementById("twod_" + slot.id).value = ""; });
         document.getElementById("liveMode").value = "AUTO";
         saveAllData();
     }
 
     loadCurrentData();
 </script>
-
 </body>
 </html>
 
